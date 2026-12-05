@@ -76,4 +76,31 @@ class Linkedlist:
     for data in data_list:
       self.insert_at_end(data)
 
+  def insert_after_value(self, data_after, data_to_insert):
+    if self.head is None:
+      return
+    itr=self.head
+    while itr:
+      if itr.data==data_after:
+        node=Node(data_to_insert,itr.next)
+        itr.next=node
+        return
+      itr=itr.next
+
+  def remove_by_value(self, data):
+    if self.head is None:
+      return
+    if self.head.data==data:
+      self.head=self.head.next
+      return
+    prev=None
+    itr=self.head
+    while itr:
+      if itr.data==data:
+         prev.next=itr.next
+         return
+      prev=itr
+      itr=itr.next
+ 
+
 if __name__=='__main__':
